@@ -1,1 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scène · Ella Des Cartes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&family=Literata&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: #3B2A5C;
+      font-family: "Literata", serif;
+    }
 
+    .entete {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1rem 1.25rem;
+    }
+
+    .retour {
+      display: block;
+      width: 2.5rem;
+      color: inherit;
+    }
+    .retour svg {
+      display: block;
+      width: 100%;
+      height: 1.7rem;
+      fill: none;
+      stroke: #3B2A5C;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.15s;
+    }
+    .retour:hover svg { transform: translateX(-4px); }
+
+    .marque {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      font-family: "LXGW WenKai Mono TC", monospace;
+      font-size: 0.65rem;
+      white-space: nowrap;
+    }
+    .marque img {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="entete">
+    <a href="../" class="retour" aria-label="Retour au menu principal">
+      <svg viewBox="0 0 90 60" aria-hidden="true">
+        <path d="M84 30 C70 27, 50 33, 10 29" />
+        <path d="M26 12 C20 19, 14 24, 8 30 C15 36, 21 42, 27 50" />
+      </svg>
+    </a>
+
+    <div class="marque">
+      <img src="../images/logo-moyen-clair.svg" alt="Logo Ella Des Cartes">
+      <span>Ella Des Cartes</span>
+    </div>
+  </header>
+</body>
+</html>
