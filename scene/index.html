@@ -16,21 +16,17 @@
       font-family: "Literata", serif;
     }
 
-    /* En-tête : flèche + logo à gauche, nom centré */
+    /* En-tête : flèche à gauche, nom centré, logo à droite */
     .entete {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       padding: 1rem 1.25rem;
     }
-    .gauche {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
     .retour {
       display: block;
       width: 2rem;
+      justify-self: start;
       color: inherit;
     }
     .retour svg {
@@ -45,20 +41,39 @@
       transition: transform 0.15s;
     }
     .retour:hover svg { transform: translateX(-4px); }
-    .logo {
-      width: 2.2rem;
-      height: 2.2rem;
-    }
     .nom-site {
       font-family: "LXGW WenKai Mono TC", monospace;
       font-size: 0.8rem;
       white-space: nowrap;
       text-align: center;
     }
+    .logo {
+      width: 2.2rem;
+      height: 2.2rem;
+      justify-self: end;
+    }
+
+    /* Titre de la rubrique */
+    .titre-page {
+      text-align: center;
+      padding: 1.5rem 1.25rem 0;
+    }
+    .titre-page h1 {
+      font-family: "LXGW WenKai Mono TC", monospace;
+      font-size: 2rem;
+      margin: 0;
+      text-decoration: underline wavy #9B7BD0;
+      text-underline-offset: 0.5rem;
+    }
+    .titre-page p {
+      margin: 1.2rem 0 0;
+      font-style: italic;
+      line-height: 1.6;
+    }
 
     /* Article à la une */
     main {
-      padding: 1.5rem 1.25rem 3rem;
+      padding: 2rem 1.25rem 3rem;
     }
     .une {
       display: block;
@@ -93,18 +108,20 @@
 </head>
 <body>
   <header class="entete">
-    <div class="gauche">
-      <a href="../" class="retour" aria-label="Retour au menu principal">
-        <svg viewBox="0 0 90 60" aria-hidden="true">
-          <path d="M84 30 C70 27, 50 33, 10 29" />
-          <path d="M26 12 C20 19, 14 24, 8 30 C15 36, 21 42, 27 50" />
-        </svg>
-      </a>
-      <img class="logo" src="../images/logo-moyen-clair.svg" alt="Logo Ella Des Cartes">
-    </div>
+    <a href="../" class="retour" aria-label="Retour au menu principal">
+      <svg viewBox="0 0 90 60" aria-hidden="true">
+        <path d="M84 30 C70 27, 50 33, 10 29" />
+        <path d="M26 12 C20 19, 14 24, 8 30 C15 36, 21 42, 27 50" />
+      </svg>
+    </a>
     <span class="nom-site">Ella Des Cartes</span>
-    <div></div>
+    <img class="logo" src="../images/logo-moyen-clair.svg" alt="Logo Ella Des Cartes">
   </header>
+
+  <section class="titre-page">
+    <h1>Scène</h1>
+    <p>Découvrez le résultat de mes recherches</p>
+  </section>
 
   <main>
     <a href="#" class="une">
