@@ -4,6 +4,6 @@ const articles = [
     titre: "Article test",
     date: "20261213",
     fichier: "etudes/divers/scene_20261213_article-test.html",
-    resume: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    resume: "Ce texte vient de ma liste."
   },
 ];
