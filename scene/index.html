@@ -176,32 +176,39 @@
     <p>Découvrez le résultat de mes recherches</p>
   </section>
 
-  <main>
-    <a href="#" class="une">
+   <main>
+    <a class="une" id="une">
       <div class="une-image"></div>
-      <h2>Lorem ipsum dolor sit amet consectetur</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      <h2></h2>
+      <p></p>
     </a>
-        <hr class="separateur">
+    <hr class="separateur">
 
     <section class="precedents">
       <h2>Dernières publications</h2>
-
-      <a href="#" class="article">
-        <h3>Lorem ipsum dolor sit amet</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      </a>
-
-      <a href="#" class="article">
-        <h3>Ut enim ad minim veniam</h3>
-        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      </a>
-
-      <a href="#" class="article">
-        <h3>Duis aute irure dolor</h3>
-        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-      </a>
+      <div id="precedents"></div>
     </section>
   </main>
+
+  <script src="../etudes/articles.js"></script>
+  <script>
+    // Le premier article de la liste va à la une
+    const une = document.getElementById("une");
+    une.href = "../" + articles[0].fichier;
+    une.querySelector("h2").textContent = articles[0].titre;
+    une.querySelector("p").textContent = articles[0].resume;
+
+    // Les trois suivants vont dessous
+    articles.slice(1, 4).forEach(function (article) {
+      const lien = document.createElement("a");
+      lien.className = "article";
+      lien.href = "../" + article.fichier;
+      const titre = document.createElement("h3");
+      titre.textContent = article.titre;
+      const resume = document.createElement("p");
+      resume.textContent = article.resume;
+      lien.append(titre, resume);
+      document.getElementById("precedents").append(lien);
+    });
 </body>
 </html>
