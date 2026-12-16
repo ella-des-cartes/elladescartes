@@ -66,10 +66,21 @@
   .sms-champ { flex:1; border:1px solid #DDD2F0; border-radius:999px; padding:8px 14px; font-family:var(--police-etudes); font-style:italic; font-size:.7rem; color:#A79DBB; background:#fff; }
   .sms-envoi { width:30px; height:30px; flex:none; border-radius:50%; background:var(--violet-leger); display:flex; align-items:center; justify-content:center; }
   .sms-envoi svg { width:14px; height:14px; fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* Slide 2 : introduction */
+  .intro-fait { font-size:1.35rem; line-height:1.45; font-weight:600; color:var(--violet); margin:0 0 28px; text-align:justify; }
+  .intro-texte { font-size:.98rem; line-height:1.75; margin:0 0 16px; text-align:justify; -webkit-hyphens:auto; hyphens:auto; }
+  .cle { --teinte:#ddd2f5; background:linear-gradient(transparent 55%, var(--teinte) 55%); padding:0 1px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .cle.pervenche { --teinte:#d3dbf7; }
+  .cle.mauve { --teinte:#f0d4ee; }
+
+  /* En-tête répété sur les slides 2 à 8 */
+  .slide:not(.haut) { position:relative; padding-top:64px; padding-bottom:24px; }
+  .barre.rappel { position:absolute; top:0; left:50%; transform:translateX(-50%); width:calc(100% - 40px); max-width:560px; }
 </style>
 </head>
 <body>
-  <section class="slide haut">
+  <section class="slide haut" id="slide1">
     <div class="contenu">
     <header class="barre">
       <a class="retour" href="../../scene/index.html" aria-label="Retour à la Scène">←</a>
@@ -146,42 +157,84 @@
   </section>
 
   <section class="slide" id="slide2">
+    <header class="barre rappel">
+      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <span class="nom-site">Ella Des Cartes</span>
+      <span class="logo" role="img" aria-label="Logo"></span>
+    </header>
     <div class="contenu">
-      <span class="num">slide 2 sur 8</span>
-      <div class="vide"><strong>Introduction</strong><br>Le fait marquant, la réponse simplifiée, la nuance.</div>
+      <p class="intro-fait">12 heures sans courant en une seule journée : depuis deux ans, c'est le quotidien des Librevillois.</p>
+      <p class="intro-texte">La <span class="cle pervenche">sécheresse</span> y est pour quelque chose. Quand les pluies manquent, les <span class="cle pervenche">barrages se vident</span>, dans une ville qui dépend en grande partie d'eux pour s'éclairer.</p>
+      <p class="intro-texte">Mais le problème ne s'arrête pas à la production : le <span class="cle mauve">réseau</span> qui amène le courant jusqu'aux maisons <span class="cle mauve">vieillit</span>, faute d'<span class="cle mauve">investissements</span> pour le rénover.</p>
+      <a href="#slide3" class="fleche-lien" style="margin-top:28px" aria-label="Aller à la suite">
+        <svg class="fleche" viewBox="0 0 60 90" aria-hidden="true">
+          <path d="M30 4 C25 20, 35 36, 29 54 C26 63, 31 70, 31 80" />
+          <path d="M12 62 C19 69, 26 76, 31 86 C37 77, 44 69, 50 59" />
+        </svg>
+      </a>
     </div>
   </section>
-  <section class="slide">
+  <section class="slide" id="slide3">
+    <header class="barre rappel">
+      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <span class="nom-site">Ella Des Cartes</span>
+      <span class="logo" role="img" aria-label="Logo"></span>
+    </header>
     <div class="contenu">
       <span class="num">slide 3 sur 8</span>
       <div class="vide"><strong>Visuel</strong><br>Un seul visuel, source indiquée dessous.</div>
     </div>
   </section>
   <section class="slide">
+    <header class="barre rappel">
+      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <span class="nom-site">Ella Des Cartes</span>
+      <span class="logo" role="img" aria-label="Logo"></span>
+    </header>
     <div class="contenu">
       <span class="num">slide 4 sur 8</span>
       <div class="vide"><strong>Analyse 1</strong><br>Directement dans le vif du sujet.</div>
     </div>
   </section>
   <section class="slide">
+    <header class="barre rappel">
+      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <span class="nom-site">Ella Des Cartes</span>
+      <span class="logo" role="img" aria-label="Logo"></span>
+    </header>
     <div class="contenu">
       <span class="num">slide 5 sur 8</span>
       <div class="vide"><strong>Analyse 2</strong><br>Facultative.</div>
     </div>
   </section>
   <section class="slide">
+    <header class="barre rappel">
+      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <span class="nom-site">Ella Des Cartes</span>
+      <span class="logo" role="img" aria-label="Logo"></span>
+    </header>
     <div class="contenu">
       <span class="num">slide 6 sur 8</span>
       <div class="vide"><strong>Analyse 3</strong><br>Facultative, 3 slides d'analyse au maximum.</div>
     </div>
   </section>
   <section class="slide">
+    <header class="barre rappel">
+      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <span class="nom-site">Ella Des Cartes</span>
+      <span class="logo" role="img" aria-label="Logo"></span>
+    </header>
     <div class="contenu">
       <span class="num">slide 7 sur 8</span>
       <div class="vide"><strong>Conclusion</strong><br>Une proposition : ce que j'apporte ou veux explorer.</div>
     </div>
   </section>
   <section class="slide">
+    <header class="barre rappel">
+      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <span class="nom-site">Ella Des Cartes</span>
+      <span class="logo" role="img" aria-label="Logo"></span>
+    </header>
     <div class="contenu">
       <span class="num">slide 8 sur 8</span>
       <div class="vide"><strong>Fin</strong><br>Atelier (sources), sources des images, Studio, glossaire du Bureau.</div>
