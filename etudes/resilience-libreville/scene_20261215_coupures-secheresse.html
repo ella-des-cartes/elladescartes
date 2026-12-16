@@ -54,8 +54,8 @@
   .slide.haut .contenu { flex:1; display:flex; flex-direction:column; padding-bottom:12px; }
   .corps { flex:1; }
   .fleche-lien { display:block; width:2rem; margin:8px auto 0; }
-  .fleche { display:block; width:2rem; height:3rem; fill:none; stroke:var(--violet-leger); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; animation:rebond 1.6s ease-in-out infinite; }
-  @keyframes rebond { 0%,100% { transform:translateY(0); } 50% { transform:translateY(8px); } }
+  .fleche { display:block; width:1.3rem; height:1.6rem; margin:0 auto; fill:none; stroke:var(--violet-leger); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; animation:rebond 2.6s ease-in-out infinite; }
+  @keyframes rebond { 0%,100% { transform:translateY(0); } 50% { transform:translateY(3px); } }
 
   /* Dialogue façon SMS */
   .sms-entete { display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 0 8px; margin:0 -14px; border-bottom:1px solid #EEE8F7; font-family:var(--police-titres); font-size:.75rem; color:var(--violet); }
@@ -99,6 +99,15 @@
   .plein svg { width:17px; height:17px; fill:none; stroke:var(--violet); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .carte-source { font-style:italic; font-size:.7rem; color:var(--gris); margin:10px auto 0; width:fit-content; }
   .dl { display:table; margin:22px auto 0; padding:9px 18px; border-radius:999px; background:#E3D8F4; color:var(--violet); font-family:var(--police-titres); font-size:.78rem; }
+
+  /* Boutons de la carte */
+  .plein, .dl { cursor:pointer; }
+  .dl { border:0; display:block; }
+  .carte svg.map { cursor:zoom-in; }
+  .visionneuse { position:fixed; inset:0; z-index:100; background:rgba(28,18,51,.96); display:none; align-items:center; justify-content:center; padding:12px; }
+  .visionneuse.ouverte { display:flex; }
+  .visionneuse .map { display:block; width:100%; height:100%; }
+  .fermer { position:absolute; top:calc(10px + env(safe-area-inset-top)); right:12px; z-index:1; width:40px; height:40px; border-radius:50%; border:0; background:#fff; color:var(--violet); font-size:1.5rem; line-height:1; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -170,9 +179,9 @@
     </section>
     </div>
     <a href="#slide2" class="fleche-lien" aria-label="Aller à la suite">
-      <svg class="fleche" viewBox="0 0 60 90" aria-hidden="true">
-        <path d="M30 4 C25 20, 35 36, 29 54 C26 63, 31 70, 31 80" />
-        <path d="M12 62 C19 69, 26 76, 31 86 C37 77, 44 69, 50 59" />
+      <svg class="fleche" viewBox="0 0 60 74" aria-hidden="true">
+        <path d="M30 6 C26 20, 35 34, 30 64" />
+        <path d="M12 46 C19 53, 25 60, 30 68 C36 60, 43 53, 49 44" />
       </svg>
     </a>
     </div>
@@ -191,9 +200,9 @@
       <p class="intro-texte">Mais le problème ne s'arrête pas à la production : le <span class="cle mauve">réseau</span> qui amène le courant jusqu'aux maisons <span class="cle mauve">vieillit</span>, faute d'<span class="cle mauve">investissements</span> pour le rénover.</p>
       </div>
       <a href="#slide3" class="fleche-lien" style="margin-top:28px" aria-label="Aller à la suite">
-        <svg class="fleche" viewBox="0 0 60 90" aria-hidden="true">
-          <path d="M30 4 C25 20, 35 36, 29 54 C26 63, 31 70, 31 80" />
-          <path d="M12 62 C19 69, 26 76, 31 86 C37 77, 44 69, 50 59" />
+        <svg class="fleche" viewBox="0 0 60 74" aria-hidden="true">
+          <path d="M30 6 C26 20, 35 34, 30 64" />
+          <path d="M12 46 C19 53, 25 60, 30 68 C36 60, 43 53, 49 44" />
         </svg>
       </a>
     </div>
@@ -220,11 +229,11 @@
           <g transform="translate(374,42)" fill="#3B2A5C"><path d="M0 -22L8 6L0 0L-8 6Z"/><text y="22" text-anchor="middle" font-size="11" font-family="monospace">N</text></g>
           <text x="205" y="195" transform="rotate(-24 205 195)" text-anchor="middle" font-family="monospace" font-size="30" fill="#fff" opacity=".35">© EllaDesCartes</text>
         </svg>
-        <span class="plein"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span>
+        <button class="plein" type="button" aria-label="Afficher en plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
       </div>
       <p class="carte-source voile">Fait par : Claude (12/26)<br>Sources : Inspiration Claude (12/26)</p>
-      <span class="dl">Télécharger</span>
-      <a href="#slide4" class="fleche-lien" style="margin-top:28px"><svg class="fleche" viewBox="0 0 60 90"><path d="M30 4 C25 20, 35 36, 29 54 C26 63, 31 70, 31 80" /><path d="M12 62 C19 69, 26 76, 31 86 C37 77, 44 69, 50 59" /></svg></a>
+      <button class="dl" type="button" data-nom="elladescartes_resilience-libreville_01.png">Télécharger</button>
+      <a href="#slide4" class="fleche-lien" style="margin-top:28px"><svg class="fleche" viewBox="0 0 60 74"><path d="M30 6 C26 20, 35 34, 30 64" /><path d="M12 46 C19 53, 25 60, 30 68 C36 60, 43 53, 49 44" /></svg></a>
     </div>
   </section>
   <div class="groupe"><!-- analyse : défilement doux -->
@@ -286,5 +295,54 @@
     </div>
   </section>
   </div>
+  <div class="visionneuse" role="dialog" aria-modal="true" aria-label="Carte en plein écran">
+    <button class="fermer" type="button" aria-label="Fermer">×</button>
+  </div>
+  <script>
+  (function () {
+    var vue = document.querySelector('.visionneuse');
+    var carte = document.querySelector('.carte .map');
+    var bouton = document.querySelector('.dl');
+    function ouvrir() {
+      vue.appendChild(carte.cloneNode(true));
+      vue.classList.add('ouverte');
+      document.documentElement.style.overflow = 'hidden';
+    }
+    function fermer() {
+      var copie = vue.querySelector('.map');
+      if (copie) copie.remove();
+      vue.classList.remove('ouverte');
+      document.documentElement.style.overflow = '';
+    }
+    document.querySelector('.plein').addEventListener('click', ouvrir);
+    carte.addEventListener('click', ouvrir);
+    vue.querySelector('.fermer').addEventListener('click', fermer);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+
+    function enregistrer(url) {
+      var a = document.createElement('a');
+      a.href = url; a.download = bouton.dataset.nom;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    bouton.addEventListener('click', function () {
+      if (carte.tagName.toLowerCase() === 'img') return enregistrer(carte.src);
+      /* Fausse carte en SVG : on la convertit en PNG */
+      var c = carte.cloneNode(true), b = carte.viewBox.baseVal;
+      c.setAttribute('width', b.width * 4); c.setAttribute('height', b.height * 4);
+      var img = new Image();
+      img.onload = function () {
+        var cv = document.createElement('canvas');
+        cv.width = b.width * 4; cv.height = b.height * 4;
+        cv.getContext('2d').drawImage(img, 0, 0);
+        cv.toBlob(function (blob) {
+          var url = URL.createObjectURL(blob);
+          enregistrer(url);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        }, 'image/png');
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+    });
+  })();
+  </script>
 </body>
 </html>
