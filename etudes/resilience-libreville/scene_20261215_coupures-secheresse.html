@@ -89,6 +89,16 @@
   .voile { position:relative; isolation:isolate; }
   .voile::before { content:''; position:absolute; z-index:-1; inset:0 -2px; background:#F4F0FB; border-radius:14px; box-shadow:0 0 10px 6px #F4F0FB; pointer-events:none; }
   .entete .titre, .entete .sous-titre, .entete .etude { width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; }
+
+  #slide3 { justify-content:flex-start; }
+  #slide3 > .contenu { padding-top:calc(4.8rem + 8px - 64px); text-align:center; }
+  .carte-titre { font-size:1.1rem; font-weight:600; color:var(--violet); margin:0 auto 18px; width:fit-content; }
+  .carte { position:relative; background:#FAF8FE; border:1px solid #E4DBF3; border-radius:14px; padding:8px; }
+  .carte svg.map { display:block; width:100%; border-radius:9px; }
+  .plein { position:absolute; right:16px; bottom:16px; width:36px; height:36px; border-radius:50%; background:#fff; border:1px solid #DDD2F0; display:flex; align-items:center; justify-content:center; }
+  .plein svg { width:17px; height:17px; fill:none; stroke:var(--violet); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .carte-source { font-style:italic; font-size:.7rem; color:var(--gris); margin:10px auto 0; width:fit-content; }
+  .dl { display:table; margin:22px auto 0; padding:9px 18px; border-radius:999px; background:#E3D8F4; color:var(--violet); font-family:var(--police-titres); font-size:.78rem; }
 </style>
 </head>
 <body>
@@ -195,8 +205,26 @@
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
     <div class="contenu">
-      <span class="num">slide 3 sur 8</span>
-      <div class="vide"><strong>Visuel</strong><br>Un seul visuel, source indiquée dessous.</div>
+      <h2 class="carte-titre voile">Libreville : quels sont les quartiers les plus exposés aux coupures d'électricité ?</h2>
+      <div class="carte">
+        <svg class="map" viewBox="0 0 400 360">
+          <rect width="400" height="360" fill="#DCE4F7"/>
+          <path d="M120 0H400V360H190C170 310 205 270 165 230C120 185 160 140 128 100C105 70 135 35 120 0Z" fill="#F4F0FB"/>
+          <path d="M140 40L230 30L245 120L160 135Z" fill="#ddd2f5"/>
+          <path d="M245 120L230 30L360 50L370 150Z" fill="#b9a2e6"/>
+          <path d="M160 135L245 120L265 225L180 230Z" fill="#9B7BD0"/>
+          <path d="M245 120L370 150L360 260L265 225Z" fill="#5b3a9e"/>
+          <path d="M180 230L265 225L360 260L340 335L210 330Z" fill="#cbb9ee"/>
+          <g stroke="#fff" stroke-width="2" fill="none"><path d="M140 80C230 90 290 190 385 210"/><path d="M290 15C270 120 300 240 270 345"/></g>
+          <g font-family="monospace" font-size="11" fill="#3B2A5C"><text x="28" y="200">océan</text></g>
+          <g transform="translate(374,42)" fill="#3B2A5C"><path d="M0 -22L8 6L0 0L-8 6Z"/><text y="22" text-anchor="middle" font-size="11" font-family="monospace">N</text></g>
+          <text x="205" y="195" transform="rotate(-24 205 195)" text-anchor="middle" font-family="monospace" font-size="30" fill="#fff" opacity=".35">© EllaDesCartes</text>
+        </svg>
+        <span class="plein"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span>
+      </div>
+      <p class="carte-source voile">Fait par : Claude (12/26)<br>Sources : Inspiration Claude (12/26)</p>
+      <span class="dl">Télécharger</span>
+      <a href="#slide4" class="fleche-lien" style="margin-top:28px"><svg class="fleche" viewBox="0 0 60 90"><path d="M30 4 C25 20, 35 36, 29 54 C26 63, 31 70, 31 80" /><path d="M12 62 C19 69, 26 76, 31 86 C37 77, 44 69, 50 59" /></svg></a>
     </div>
   </section>
   <div class="groupe"><!-- analyse : défilement doux -->
