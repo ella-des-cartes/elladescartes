@@ -108,6 +108,18 @@
   .visionneuse.ouverte { display:flex; }
   .visionneuse .map { display:block; width:100%; height:100%; }
   .fermer { position:absolute; top:calc(10px + env(safe-area-inset-top)); right:12px; z-index:1; width:40px; height:40px; border-radius:50%; border:0; background:#fff; color:var(--violet); font-size:1.5rem; line-height:1; cursor:pointer; }
+
+  .ana-titre { font-size:1.1rem; font-weight:600; color:var(--violet); margin:0 0 16px; }
+  .analyse .slide:not(:first-child) { padding-top:24px; }
+  .jointure { position:absolute; top:0; left:0; right:0; height:0; pointer-events:none; }
+  .jointure .logo { position:absolute; left:3px; top:0; width:14px; height:14px; transform:translateY(-50%); opacity:.55; }
+  .jointure .signature { position:absolute; right:3px; top:0; transform:translateY(-50%); writing-mode:vertical-rl; font-family:var(--police-titres); font-size:.56rem; letter-spacing:.06em; color:var(--violet-leger); white-space:nowrap; }
+
+  .analyse .slide { justify-content:flex-start; }
+  .analyse .slide > .contenu { padding-top:0; }
+  .analyse .slide:first-child { padding-top:92px; }
+  .analyse .slide:not(:first-child) { padding-top:64px; }
+  .exergue { font-style:italic; font-weight:600; font-size:1.02rem; line-height:1.6; color:var(--violet); text-align:center; margin:26px 14px 0; }
 </style>
 </head>
 <body>
@@ -236,41 +248,7 @@
       <a href="#slide4" class="fleche-lien" style="margin-top:28px"><svg class="fleche" viewBox="0 0 60 74"><path d="M30 6 C26 20, 35 34, 30 64" /><path d="M12 46 C19 53, 25 60, 30 68 C36 60, 43 53, 49 44" /></svg></a>
     </div>
   </section>
-  <div class="groupe"><!-- analyse : défilement doux -->
-  <section class="slide" id="slide4">
-    <header class="barre rappel">
-      <a class="retour" href="#slide3" aria-label="Remonter à la slide précédente">↑</a>
-      <span class="nom-site">Ella Des Cartes</span>
-      <span class="logo" role="img" aria-label="Logo"></span>
-    </header>
-    <div class="contenu">
-      <span class="num">slide 4 sur 8</span>
-      <div class="vide"><strong>Analyse 1</strong><br>Directement dans le vif du sujet.</div>
-    </div>
-  </section>
-  <section class="slide" id="slide5">
-    <header class="barre rappel">
-      <a class="retour" href="#slide4" aria-label="Remonter à la slide précédente">↑</a>
-      <span class="nom-site">Ella Des Cartes</span>
-      <span class="logo" role="img" aria-label="Logo"></span>
-    </header>
-    <div class="contenu">
-      <span class="num">slide 5 sur 8</span>
-      <div class="vide"><strong>Analyse 2</strong><br>Facultative.</div>
-    </div>
-  </section>
-  <section class="slide" id="slide6">
-    <header class="barre rappel">
-      <a class="retour" href="#slide5" aria-label="Remonter à la slide précédente">↑</a>
-      <span class="nom-site">Ella Des Cartes</span>
-      <span class="logo" role="img" aria-label="Logo"></span>
-    </header>
-    <div class="contenu">
-      <span class="num">slide 6 sur 8</span>
-      <div class="vide"><strong>Analyse 3</strong><br>Facultative, 3 slides d'analyse au maximum.</div>
-    </div>
-  </section>
-  </div>
+<div class="groupe analyse"><section class="slide" id="slide4"><header class="barre rappel"><a class="retour" href="#slide3">↑</a><span class="nom-site">Ella Des Cartes</span><span class="logo"></span></header><div class="contenu"><div class="voile"><h2 class="ana-titre">Analyse 1</h2><p class="intro-texte">Ici viendra l'analyse. Ce paragraphe est là pour remplir l'espace et voir comment le texte vit sur la page, avec ses <span class="cle pervenche">mots-clés</span> surlignés.</p><p class="intro-texte">Un deuxième paragraphe, un peu comme dans le vrai article, qui déroule l'idée et amène doucement vers la <span class="cle mauve">suite</span>.</p><p class="exergue">[ L’idée principale de cette première partie, en une phrase. ]</p></div></div></section><section class="slide" id="slide5"><div class="jointure" aria-hidden="true"><span class="logo"></span><span class="signature">Ella Des Cartes</span></div><div class="contenu"><div class="voile"><h2 class="ana-titre">Analyse 2</h2><p class="intro-texte">Ici viendra l'analyse. Ce paragraphe est là pour remplir l'espace et voir comment le texte vit sur la page, avec ses <span class="cle pervenche">mots-clés</span> surlignés.</p><p class="intro-texte">Un deuxième paragraphe, un peu comme dans le vrai article, qui déroule l'idée et amène doucement vers la <span class="cle mauve">suite</span>.</p><p class="exergue">[ Ce qu’il faut retenir de la deuxième partie, en une phrase. ]</p></div></div></section><section class="slide" id="slide6"><div class="jointure" aria-hidden="true"><span class="logo"></span><span class="signature">Ella Des Cartes</span></div><div class="contenu"><div class="voile"><h2 class="ana-titre">Analyse 3</h2><p class="intro-texte">Ici viendra l'analyse. Ce paragraphe est là pour remplir l'espace et voir comment le texte vit sur la page, avec ses <span class="cle pervenche">mots-clés</span> surlignés.</p><p class="intro-texte">Un deuxième paragraphe, un peu comme dans le vrai article, qui déroule l'idée et amène doucement vers la <span class="cle mauve">suite</span>.</p><p class="exergue">[ Et ce qui doit rester en tête avant la conclusion. ]</p></div><a href="#slide7" class="fleche-lien" style="margin-top:28px" aria-label="Aller à la conclusion"><svg class="fleche" viewBox="0 0 60 74"><path d="M30 6 C26 20, 35 34, 30 64" /><path d="M12 46 C19 53, 25 60, 30 68 C36 60, 43 53, 49 44" /></svg></a></div></section></div>
   <div class="groupe"><!-- conclusion et sources : défilement doux -->
   <section class="slide" id="slide7">
     <header class="barre rappel">
