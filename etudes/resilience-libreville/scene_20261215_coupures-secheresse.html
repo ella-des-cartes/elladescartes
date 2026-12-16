@@ -41,8 +41,8 @@
   .ella .bulle { background:#E3D8F4; border-bottom-right-radius:4px; color:var(--encre); }
 
   /* Slides avec calage doux */
-  html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
-  .slide { min-height:100vh; min-height:100svh; scroll-snap-align:start; display:flex; flex-direction:column; justify-content:center; padding:0 20px; }
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  .slide { min-height:100vh; min-height:100svh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; flex-direction:column; justify-content:center; padding:0 20px; }
   .slide > .contenu { width:100%; max-width:560px; margin:0 auto; padding:24px 0; }
   .slide.haut { justify-content:flex-start; }
   /* Fond lilas + lignes de cahier très pâles (supprimer la ligne 'repeating' pour les retirer) */
@@ -77,6 +77,13 @@
   /* En-tête répété sur les slides 2 à 8 */
   .slide:not(.haut) { position:relative; padding-top:64px; padding-bottom:24px; }
   .barre.rappel { position:absolute; top:0; left:50%; transform:translateX(-50%); width:calc(100% - 40px); max-width:560px; }
+
+  /* Transitions mixtes : rigide entre les grandes parties, libre à l'intérieur d'un groupe */
+  .groupe { scroll-snap-align:start; scroll-snap-stop:always; }
+  .groupe .slide { scroll-snap-align:none; }
+  /* Intro : le titre commence juste sous la 3e ligne */
+  #slide2 { justify-content:flex-start; }
+  #slide2 > .contenu { padding-top:calc(7.2rem + 8px - 64px); }
 </style>
 </head>
 <body>
@@ -158,7 +165,7 @@
 
   <section class="slide" id="slide2">
     <header class="barre rappel">
-      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <a class="retour" href="#slide1" aria-label="Remonter à la slide précédente">↑</a>
       <span class="nom-site">Ella Des Cartes</span>
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
@@ -176,7 +183,7 @@
   </section>
   <section class="slide" id="slide3">
     <header class="barre rappel">
-      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <a class="retour" href="#slide2" aria-label="Remonter à la slide précédente">↑</a>
       <span class="nom-site">Ella Des Cartes</span>
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
@@ -185,9 +192,10 @@
       <div class="vide"><strong>Visuel</strong><br>Un seul visuel, source indiquée dessous.</div>
     </div>
   </section>
-  <section class="slide">
+  <div class="groupe"><!-- analyse : défilement doux -->
+  <section class="slide" id="slide4">
     <header class="barre rappel">
-      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <a class="retour" href="#slide3" aria-label="Remonter à la slide précédente">↑</a>
       <span class="nom-site">Ella Des Cartes</span>
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
@@ -196,9 +204,9 @@
       <div class="vide"><strong>Analyse 1</strong><br>Directement dans le vif du sujet.</div>
     </div>
   </section>
-  <section class="slide">
+  <section class="slide" id="slide5">
     <header class="barre rappel">
-      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <a class="retour" href="#slide4" aria-label="Remonter à la slide précédente">↑</a>
       <span class="nom-site">Ella Des Cartes</span>
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
@@ -207,9 +215,9 @@
       <div class="vide"><strong>Analyse 2</strong><br>Facultative.</div>
     </div>
   </section>
-  <section class="slide">
+  <section class="slide" id="slide6">
     <header class="barre rappel">
-      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <a class="retour" href="#slide5" aria-label="Remonter à la slide précédente">↑</a>
       <span class="nom-site">Ella Des Cartes</span>
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
@@ -218,9 +226,11 @@
       <div class="vide"><strong>Analyse 3</strong><br>Facultative, 3 slides d'analyse au maximum.</div>
     </div>
   </section>
-  <section class="slide">
+  </div>
+  <div class="groupe"><!-- conclusion et sources : défilement doux -->
+  <section class="slide" id="slide7">
     <header class="barre rappel">
-      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <a class="retour" href="#slide6" aria-label="Remonter à la slide précédente">↑</a>
       <span class="nom-site">Ella Des Cartes</span>
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
@@ -229,9 +239,9 @@
       <div class="vide"><strong>Conclusion</strong><br>Une proposition : ce que j'apporte ou veux explorer.</div>
     </div>
   </section>
-  <section class="slide">
+  <section class="slide" id="slide8">
     <header class="barre rappel">
-      <a class="retour" href="#slide1" aria-label="Remonter en haut de l'article">↑</a>
+      <a class="retour" href="#slide7" aria-label="Remonter à la slide précédente">↑</a>
       <span class="nom-site">Ella Des Cartes</span>
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
@@ -240,5 +250,6 @@
       <div class="vide"><strong>Fin</strong><br>Atelier (sources), sources des images, Studio, glossaire du Bureau.</div>
     </div>
   </section>
+  </div>
 </body>
 </html>
