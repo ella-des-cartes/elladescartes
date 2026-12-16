@@ -32,7 +32,7 @@
   .trait { width:75%; height:0; border:0; border-top:2px solid var(--violet-leger); margin:32px auto; }
 
   /* Dialogue d'ouverture */
-  .dialogue { margin:8px 0 8px; padding:6px 14px; background:#fff; border:1px solid #E4DBF3; border-radius:18px; box-shadow:0 6px 18px rgba(75,46,140,.10); }
+  .dialogue { position:relative; z-index:1; margin:8px 0 8px; padding:6px 14px; background:#fff; border:1px solid #E4DBF3; border-radius:18px; box-shadow:0 6px 18px rgba(75,46,140,.10); }
   .repl { display:flex; align-items:flex-end; gap:10px; margin:16px 0; }
   .repl.ella { flex-direction:row-reverse; }
   .perso { width:46px; height:46px; flex:none; }
@@ -84,6 +84,11 @@
   /* Intro : le titre commence juste sous la 3e ligne */
   #slide2 { justify-content:flex-start; }
   #slide2 > .contenu { padding-top:calc(7.2rem + 8px - 64px); }
+
+  /* Les lignes s'effacent sous le texte seulement, et restent visibles sur les côtés */
+  .voile { position:relative; isolation:isolate; }
+  .voile::before { content:''; position:absolute; z-index:-1; inset:0 -2px; background:#F4F0FB; border-radius:14px; box-shadow:0 0 10px 6px #F4F0FB; pointer-events:none; }
+  .entete .titre, .entete .sous-titre, .entete .etude { width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; }
 </style>
 </head>
 <body>
@@ -96,10 +101,10 @@
     </header>
     <div class="corps">
     <header class="entete">
-      <h1 class="titre">Les coupures d'électricité, la faute à la sécheresse ?</h1>
+      <h1 class="titre voile">Les coupures d'électricité, la faute à la sécheresse ?</h1>
       <div class="bloc-sous">
-        <p class="sous-titre">Résilience du réseau électrique face au climat</p>
-        <p class="etude"><span>Libreville</span> <span>Climat</span></p>
+        <p class="sous-titre voile">Résilience du réseau électrique face au climat</p>
+        <p class="etude voile"><span>Libreville</span> <span>Climat</span></p>
         <hr class="trait">
       </div>
     </header>
@@ -170,9 +175,11 @@
       <span class="logo" role="img" aria-label="Logo"></span>
     </header>
     <div class="contenu">
+      <div class="voile">
       <p class="intro-fait">12 heures sans courant en une seule journée : depuis deux ans, c'est le quotidien des Librevillois.</p>
       <p class="intro-texte">La <span class="cle pervenche">sécheresse</span> y est pour quelque chose. Quand les pluies manquent, les <span class="cle pervenche">barrages se vident</span>, dans une ville qui dépend en grande partie d'eux pour s'éclairer.</p>
       <p class="intro-texte">Mais le problème ne s'arrête pas à la production : le <span class="cle mauve">réseau</span> qui amène le courant jusqu'aux maisons <span class="cle mauve">vieillit</span>, faute d'<span class="cle mauve">investissements</span> pour le rénover.</p>
+      </div>
       <a href="#slide3" class="fleche-lien" style="margin-top:28px" aria-label="Aller à la suite">
         <svg class="fleche" viewBox="0 0 60 90" aria-hidden="true">
           <path d="M30 4 C25 20, 35 36, 29 54 C26 63, 31 70, 31 80" />
