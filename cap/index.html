@@ -154,15 +154,25 @@
       max-width: 32rem;
       margin: 0 auto;
     }
-    .precedents h2 {
+       .precedents h2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
       font-family: "LXGW WenKai Mono TC", monospace;
       font-size: 1.3rem;
-      margin: 0 0 2rem;
       color: #5b3a9e;
+      text-align: center;
+      margin: 0 0 2rem;
     }
-    .precedents h2::before {
-      content: "// ";
-      color: #9B7BD0;
+    .precedents h2::before,
+    .precedents h2::after {
+      content: "";
+      flex: none;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #B9A2E6;
     }
     .article {
       display: block;
