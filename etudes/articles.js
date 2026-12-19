@@ -3,7 +3,7 @@ const articles = [
    {
     date: "20261215",
     titre: "Les coupures d'électricité, la faute à la sécheresse ?",
-    resume: "Un test pour tester,
+    resume: "Un test pour tester",
     fichier: "etudes/resilience-libreville/scene_20261215_coupures-secheresse.html"
   },
   {
