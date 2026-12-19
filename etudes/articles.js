@@ -7,3 +7,8 @@ const articles = [
     resume: "Ce texte vient de ma liste."
   },
 ];
+
+const etudes = {
+  "resilience-libreville": ["Libreville", "Climat"],
+  "divers": []
+};
