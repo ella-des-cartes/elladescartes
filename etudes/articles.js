@@ -10,5 +10,5 @@ const articles = [
 
 const etudes = {
   "resilience-libreville": ["Libreville", "Climat"],
-  "divers": []
+   "divers": ["Libreville", "Climat"]
 };
