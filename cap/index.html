@@ -118,6 +118,22 @@
       text-decoration: underline wavy #9B7BD0;
       text-underline-offset: 0.35rem;
     }
+        /* Mots-clés de l'étude */
+    .mots-cles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.9rem;
+    }
+    .mot-cle {
+      font-family: "LXGW WenKai Mono TC", monospace;
+      font-size: 0.8rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.3rem;
+      background: rgba(155, 123, 208, 0.35);
+    }
+    .mot-cle:nth-child(2) { background: rgba(155, 123, 208, 0.2); }
+    .mot-cle:nth-child(3) { background: rgba(155, 123, 208, 0.5); }
         /* Séparateur et dernières publications */
     .separateur {
       max-width: 32rem;
@@ -180,6 +196,7 @@
     <a class="une" id="une">
       <div class="une-image"></div>
       <h2></h2>
+      <div class="mots-cles"></div>
       <p></p>
     </a>
     <hr class="separateur">
@@ -197,6 +214,15 @@
     une.href = "../" + articles[0].fichier;
     une.querySelector("h2").textContent = articles[0].titre;
     une.querySelector("p").textContent = articles[0].resume;
+
+    // Mots-clés de l'étude, retrouvés grâce au dossier de l'article
+    const dossier = articles[0].fichier.split("/")[1];
+    (etudes[dossier] || []).forEach(function (mot) {
+      const etiquette = document.createElement("span");
+      etiquette.className = "mot-cle";
+      etiquette.textContent = mot;
+      une.querySelector(".mots-cles").append(etiquette);
+    });
 
     // Les trois suivants vont dessous
     articles.slice(1, 4).forEach(function (article) {
