@@ -6,7 +6,7 @@
   <title>Cap · Ella Des Cartes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&family=Literata&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&family=Literata:ital@0;1&display=swap" rel="stylesheet">
   <style>
     html, body {
       margin: 0;
@@ -118,6 +118,15 @@
       text-decoration: underline wavy #9B7BD0;
       text-underline-offset: 0.35rem;
     }
+        /* Date de publication */
+    .une-date {
+      display: block;
+      margin-top: 0.9rem;
+      text-align: right;
+      font-style: italic;
+      font-size: 0.8rem;
+      color: #7a7385;
+    }
         /* Mots-clés de l'étude */
     .mots-cles {
       display: flex;
@@ -198,6 +207,7 @@
       <h2></h2>
       <div class="mots-cles"></div>
       <p></p>
+      <time class="une-date"></time>
     </a>
     <hr class="separateur">
 
@@ -209,11 +219,18 @@
 
   <script src="../etudes/articles.js"></script>
   <script>
+        // Transforme 20270210 en « 10 février 2027 »
+    const mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    function dateLisible(d) {
+      const jour = parseInt(d.slice(6, 8), 10);
+      return (jour === 1 ? "1er" : jour) + " " + mois[parseInt(d.slice(4, 6), 10) - 1] + " " + d.slice(0, 4);
+    }
     // Le premier article de la liste va à la une
     const une = document.getElementById("une");
     une.href = "../" + articles[0].fichier;
     une.querySelector("h2").textContent = articles[0].titre;
     une.querySelector("p").textContent = articles[0].resume;
+    une.querySelector(".une-date").textContent = "Publié le " + dateLisible(articles[0].date);
 
     // Mots-clés de l'étude, retrouvés grâce au dossier de l'article
     const dossier = articles[0].fichier.split("/")[1];
