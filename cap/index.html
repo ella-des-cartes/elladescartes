@@ -236,6 +236,14 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .article time {
+      display: block;
+      margin-top: 0.4rem;
+      text-align: right;
+      font-style: italic;
+      font-size: 0.65rem;
+      color: #a59fb0;
+    }
   </style>
 </head>
 <body>
@@ -268,7 +276,7 @@
     <section class="precedents">
       <h2>Dernières publications</h2>
       <div id="precedents"></div>
-            <a class="etude-lien" href="#">
+            <a class="etude-lien" href="../etudes/resilience-libreville/index.html">
         <svg viewBox="0 0 60 60" aria-hidden="true">
           <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round">
             <circle cx="30" cy="35" r="18"/>
@@ -325,7 +333,9 @@
       titre.textContent = article.titre;
       const resume = document.createElement("p");
       resume.textContent = article.resume;
-      lien.append(titre, resume);
+      const date = document.createElement("time");
+      date.textContent = dateLisible(article.date);
+      lien.append(titre, resume, date);
       document.getElementById("precedents").append(lien);
     });
   </script>
