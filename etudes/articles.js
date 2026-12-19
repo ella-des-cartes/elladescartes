@@ -30,3 +30,16 @@ const etudes = {
   "resilience-libreville": ["Libreville", "Climat"],
    "divers": ["Libreville", "Climat"]
 };
+
+const reflexions = {
+  "resilience-libreville": {
+    depart: {
+      date: "20261205",
+      texte: "Je voulais cartographier toutes les coupures d'électricité de Libreville."
+    },
+    actuel: {
+      date: "20261219",
+      texte: "Je cherche à comprendre pourquoi le réseau cède avant même que les barrages ne se vident."
+    }
+  }
+};
