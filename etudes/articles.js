@@ -1,10 +1,10 @@
 // Liste des articles de Scène : ajouter le plus récent EN HAUT
 const articles = [
-  {
-    titre: "Le réseau électrique de Libreville",
-    date: "20270210",
-    fichier: "etudes/resilience-libreville/20270210_1_cap_reseau.html",
-    resume: "Comment le courant arrive dans les quartiers, depuis la centrale jusqu'à la prise de courant, et où le réseau fragile cède en premier."
+   {
+    date: "20261215",
+    titre: "Les coupures d'électricité, la faute à la sécheresse ?",
+    resume: "Un test pour tester,
+    fichier: "etudes/resilience-libreville/scene_20261215_coupures-secheresse.html"
   },
   {
     titre: "Les barrages du Gabon",
