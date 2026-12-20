@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -141,4 +140,166 @@
       font-size: 1.3rem;
       color: #C9B6EE;
       text-align: center;
-      margin: 0 0
+      margin: 0 0 2rem;
+    }
+    main h2::before,
+    main h2::after {
+      content: "";
+      flex: none;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #C9B6EE;
+    }
+    .article {
+      display: block;
+      margin-bottom: 1.5rem;
+      color: inherit;
+      text-decoration: none;
+    }
+    .article::before {
+      content: "";
+      display: block;
+      width: 2.25rem;
+      border-top: 1px dashed #6B5A92;
+      margin-bottom: 0.75rem;
+    }
+    .article:first-child::before { display: none; }
+    .article h3 {
+      font-family: "LXGW WenKai Mono TC", monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 0.4rem;
+    }
+    .article:hover h3 {
+      text-decoration: underline wavy #9B7BD0;
+      text-underline-offset: 0.3rem;
+    }
+    .article p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #E3DAF3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .article time {
+      display: block;
+      margin-top: 0.4rem;
+      text-align: right;
+      font-style: italic;
+      font-size: 0.65rem;
+      color: #A99BC4;
+    }
+
+    /* Bouton vers la page Cap de l'étude */
+    .cap-lien {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 2.5rem;
+      padding: 14px 18px;
+      background: #6B4DAF;
+      border-radius: 18px;
+      color: #F4F0FB;
+      text-decoration: none;
+    }
+    .cap-lien img {
+      width: 66px;
+      height: 66px;
+      flex: none;
+      object-fit: contain;
+    }
+    .cap-lien b {
+      flex: 1;
+      font-family: "Literata", serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .cap-lien i {
+      font-style: normal;
+      color: #E3D8F4;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="entete">
+    <a href="../../metadonnees/index.html" class="retour" aria-label="Retour à Métadonnées">
+      <svg viewBox="0 0 90 60" aria-hidden="true">
+        <path d="M84 30 C70 27, 50 33, 10 29" />
+        <path d="M26 12 C20 19, 14 24, 8 30 C15 36, 21 42, 27 50" />
+      </svg>
+    </a>
+    <span class="nom-site">Ella Des Cartes</span>
+    <img class="logo" src="../../images/logo-ella-des-cartes_moyen_sombre.svg" alt="Logo Ella Des Cartes">
+  </header>
+
+  <section class="titre-page">
+    <h1 class="mots" id="mots"></h1>
+    <p>Les coulisses de l'étude</p>
+  </section>
+
+  <section class="carnet">
+    <div class="explication">
+      <div class="bulle">Cliquez sur un article pour découvrir les sources, les outils et les méthodes utilisés pour le faire.</div>
+      <img class="perso" src="../../images/metadonnees-1.svg" alt="">
+    </div>
+  </section>
+
+  <main>
+    <h2>Tous les articles</h2>
+    <div id="articles"></div>
+
+    <a class="cap-lien" href="index.html">
+      <img src="../../images/ella-1.svg" alt="">
+      <b>Retrouvez les articles côté Cap</b>
+      <i>→</i>
+    </a>
+  </main>
+
+  <script src="../articles.js"></script>
+  <script>
+    // Transforme 20270210 en « 10 février 2027 »
+    const mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    function dateLisible(d) {
+      const jour = parseInt(d.slice(6, 8), 10);
+      return (jour === 1 ? "1er" : jour) + " " + mois[parseInt(d.slice(4, 6), 10) - 1] + " " + d.slice(0, 4);
+    }
+
+    // Le dossier de cette étude
+    const dossier = "resilience-libreville";
+
+    // Mots-clés en guise de titre
+    (etudes[dossier] || []).forEach(function (mot) {
+      const span = document.createElement("span");
+      span.className = "mot";
+      span.textContent = mot;
+      document.getElementById("mots").append(span);
+    });
+
+    // Articles de l'étude, du plus ancien au plus récent
+    articles
+      .filter(function (a) { return a.fichier.split("/")[1] === dossier; })
+      .sort(function (a, b) { return a.date.localeCompare(b.date); })
+      .forEach(function (article) {
+        const lien = document.createElement("a");
+        lien.className = "article";
+        lien.href = "../../" + article.fichier.replace("_cap_", "_metadonnees_");
+        const titre = document.createElement("h3");
+        titre.textContent = article.titre;
+        const resume = document.createElement("p");
+        resume.textContent = article.resume;
+        const date = document.createElement("time");
+        date.textContent = dateLisible(article.date);
+        lien.append(titre, resume, date);
+        document.getElementById("articles").append(lien);
+      });
+  </script>
+</body>
+</html>
