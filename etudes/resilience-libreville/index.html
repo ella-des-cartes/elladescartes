@@ -107,9 +107,11 @@
       width: 3.25rem;
       height: 3.25rem;
       flex: none;
+      object-fit: contain;
     }
     .bulle {
       max-width: 78%;
+      margin-bottom: 0.75rem;
       padding: 0.7rem 0.9rem;
       border-radius: 1rem;
       font-size: 0.85rem;
@@ -228,26 +230,6 @@
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="ella" viewBox="0 0 60 60">
-      <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round">
-        <circle cx="30" cy="35" r="18"/>
-        <rect x="3.5" y="30" width="8" height="14" rx="3"/>
-        <rect x="48.5" y="30" width="8" height="14" rx="3"/>
-      </g>
-      <path d="M7 35 A23 23 0 0 1 53 35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="30" cy="35" r="18" fill="#8a67d6"/>
-      <path d="M7 35 A23 23 0 0 1 53 35" fill="none" stroke="#2b2433" stroke-width="3" stroke-linecap="round"/>
-      <rect x="3.5" y="30" width="8" height="14" rx="3" fill="#cfc3ea" stroke="#2b2433" stroke-width="2"/>
-      <rect x="48.5" y="30" width="8" height="14" rx="3" fill="#cfc3ea" stroke="#2b2433" stroke-width="2"/>
-      <circle cx="24" cy="33" r="4.5" fill="#fff"/>
-      <circle cx="36" cy="33" r="4.5" fill="#fff"/>
-      <circle cx="24" cy="33.5" r="2.2" fill="#2b2433"/>
-      <circle cx="36" cy="33.5" r="2.2" fill="#2b2433"/>
-      <line x1="25" y1="44" x2="35" y2="44" stroke="#2b2433" stroke-width="2" stroke-linecap="round"/>
-    </symbol>
-  </svg>
-
   <header class="entete">
     <a href="../../cap/index.html" class="retour" aria-label="Retour à Cap">
       <svg viewBox="0 0 90 60" aria-hidden="true">
@@ -264,7 +246,7 @@
 
     <section class="carnet">
       <div class="pensee">
-        <svg class="perso" viewBox="0 0 60 60" aria-hidden="true"><use href="#ella"/></svg>
+      <img class="perso" src="../../images/ella-1.svg" alt="">
         <div class="bulle depart" id="depart">
           <small></small>
           <span></span>
