@@ -1,1 +1,144 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libreville Climat · Métadonnées · Ella Des Cartes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&family=Literata:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: #3B2A5C;
+      color: #F4F0FB;
+      font-family: "Literata", serif;
+    }
+
+    /* En-tête : flèche à gauche, nom centré, logo à droite */
+    .entete {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 1rem 1.25rem;
+    }
+    .retour {
+      display: block;
+      width: 2rem;
+      justify-self: start;
+      color: inherit;
+    }
+    .retour svg {
+      display: block;
+      width: 100%;
+      height: 1.4rem;
+      fill: none;
+      stroke: #F4F0FB;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.15s;
+    }
+    .retour:hover svg { transform: translateX(-4px); }
+    .nom-site {
+      font-family: "LXGW WenKai Mono TC", monospace;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .logo {
+      width: 2.2rem;
+      height: 2.2rem;
+      justify-self: end;
+    }
+
+    /* Titre : les mots-clés de l'étude */
+    .titre-page {
+      text-align: center;
+      padding: 0.25rem 1.25rem 0;
+    }
+    .mots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0;
+    }
+    .mot {
+      font-family: "LXGW WenKai Mono TC", monospace;
+      font-size: 1.7rem;
+      font-weight: 400;
+      padding: 0 0.4rem;
+      background: linear-gradient(transparent 55%, rgba(155, 123, 208, 0.55) 55%);
+    }
+    .mot:nth-child(2) { background: linear-gradient(transparent 55%, rgba(120, 150, 230, 0.5) 55%); }
+    .mot:nth-child(3) { background: linear-gradient(transparent 55%, rgba(210, 130, 200, 0.5) 55%); }
+    .titre-page p {
+      margin: 1.2rem 0 0;
+      font-style: italic;
+      line-height: 1.6;
+      color: #E3DAF3;
+    }
+
+    /* Bande de carnet avec l'explication du personnage */
+    .carnet {
+      position: relative;
+      max-width: 32rem;
+      margin: 0.5rem auto 0;
+      padding: 3.5rem 1.25rem;
+    }
+    .carnet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.1rem - 1px), #7B68A3 calc(2.1rem - 1px), #7B68A3 2.1rem),
+        #46346B;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 74%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 74%, transparent 100%);
+    }
+    .explication {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.65rem;
+      margin-bottom: 4.25rem;
+    }
+    .bulle {
+      flex: 1;
+      padding: 0.7rem 0.9rem;
+      background: #E3D8F4;
+      color: #3B2A5C;
+      border-radius: 1rem;
+      border-bottom-right-radius: 0.25rem;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      box-shadow: 0 0 0.65rem 0.45rem #46346B;
+    }
+    .perso {
+      height: 6rem;
+      width: auto;
+      flex: none;
+      margin-bottom: -4.25rem;
+    }
+
+    /* Liste des articles */
+    main {
+      max-width: 32rem;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    main h2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-family: "LXGW WenKai Mono TC", monospace;
+      font-size: 1.3rem;
+      color: #C9B6EE;
+      text-align: center;
+      margin: 0 0
